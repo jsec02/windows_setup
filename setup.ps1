@@ -382,15 +382,10 @@ function Install-WSL {
 }
 
 function Initialize-Network {
-    # Create new VM switch bound to the "Wi-Fi" network adapter
+    # Create new VM switch bound to the "Ethernet" network adapter
     # This along with networkingMode=bridged and vmSwitch=WSL in $HOME\.wslconfig
     # are required for bridged mode to function properly
-    New-VMSwitch -Name "WSL" -NetAdapterName "Wi-Fi" -AllowManagementOS $true
-
-    # Upload speed is throttled when the network adapter is in bridged mode
-    # The fix is to disable Large Send Offload V2
-    # https://learn.microsoft.com/en-us/answers/questions/4182017/windows-upload-throttled-when-network-adapter-is-i
-    Disable-NetAdapterLso -Name "Network Bridge"
+    New-VMSwitch -Name "WSL" -NetAdapterName "Ethernet" -AllowManagementOS $true
 
     # Configure IP address and default gateway
     New-NetIPAddress -InterfaceAlias "vEthernet (WSL)" -IPAddress 10.0.0.10 -PrefixLength 24 -DefaultGateway 10.0.0.1
